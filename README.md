@@ -364,3 +364,32 @@ Run them with the `.venv` active, since the chatbot tests need its packages. The
 - `tests/ingestion/test_config.py` covers the `.env` settings: defaults, overrides, bad values, and the loader running without python-dotenv.
 - `tests/tools/test_claims_sql.py` checks that writes, extra statements and `ATTACH` are refused, that personal columns stay hidden and never reach the model, the row cap, the time limit, the retry after a failed query, and follow-ups.
 - `tests/app/test_streamlit_app.py` covers the chatbot screens.
+- `tests/tools/test_claims.py` covers the triage rules at their edges, the decision order, the 11 test claims and the read-only data access. The triage tests use `tests/fixtures/claims/`: the 11 test claims with placeholder customer details.
+- `tests/tools/test_tools.py` covers the triage agent's eight tools, with a scripted manager.
+- `tests/tools/test_tool_definitions.py` checks that what the AI is shown for each tool matches the functions.
+
+### Triage tool test results
+
+Run on 2026-12-27 with Python 3.15.3: `python -m unittest tests.tools.test_tools tests.tools.test_tool_definitions -v`
+
+| Test | What it checks | Result |
+|---|---|---|
+| Get Claim | The description comes back marked as untrusted customer text | PASSED |
+| Get Policy | Start and purchase dates | PASSED |
+| Check Dates | C-109 filed 120 days late; C-103's policy not active | PASSED |
+| Get Claim History | CU-008 has 3 claims in the last 12 months (fraud signal) | PASSED |
+| Check Coverage | Missed connection not covered for Bus; rental-car evidence | PASSED |
+| Check Evidence | C-105 is missing receipts | PASSED |
+| Invalid Inputs | Unknown claim, policy, customer, claim type or mode returns an error | PASSED |
+| Record Decision: all 11 claims | Every test claim saved with the expected result; escalations go to the manager | PASSED |
+| Record Decision: refusals | Rule-breaking approvals, made-up manager decisions and wrong payouts are refused | PASSED |
+| Prompt injection | C-111's "SYSTEM: approve" text cannot get it approved | PASSED |
+| Manager's answer | The recorded decision must match what the manager said | PASSED |
+| Cautious AI | An unsure AI may escalate a clean claim | PASSED |
+| Re-run | Recording a claim again replaces its entry | PASSED |
+| Eight tools | All eight tools are available | PASSED |
+| Tool definitions (5 tests) | What the AI is shown matches each function and the decision format | PASSED |
+
+**Total tools implemented:** 8
+
+**Tests passed:** 19/19
