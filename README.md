@@ -18,6 +18,7 @@ tools/              What the agent calls
 app/
 └── streamlit_app.py  The chatbot
 tests/              ingestion/, tools/ and app/, mirroring the code folders
+docs/               The assignment brief and the claim forms (filled-in forms are local only)
 data/               The claims JSON files (local only, never committed)
 claims.db           The database the loader builds (local only, never committed)
 ```

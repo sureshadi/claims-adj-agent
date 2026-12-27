@@ -24,3 +24,7 @@ __pycache__/
 *.egg-info/
 .DS_Store
 .playwright-mcp/
+
+# Filled-in claim forms show names, emails and phone numbers: keep them local, like data/.
+# The blank form is committed.
+docs/forms/claim_form_C-*.pdf
