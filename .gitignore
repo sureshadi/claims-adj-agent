@@ -1,4 +1,4 @@
-# Claims data can contain personal information. The rag-ladder repo is public,
+# Claims data can contain personal information. This repo is public,
 # so keep raw data and databases out of git. Commit code, schema and tests only.
 
 # SQLite databases and their temporary files
@@ -21,3 +21,6 @@ data/
 .env
 .venv/
 __pycache__/
+*.egg-info/
+.DS_Store
+.playwright-mcp/

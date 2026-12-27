@@ -1,4 +1,4 @@
-"""Settings that can be changed in SQLite/.env without touching the code.
+"""Settings that can be changed in .env without touching the code.
 
 Every setting is optional: when it is missing or blank, the value in DEFAULTS is used.
 Variables already set in the shell win over .env.

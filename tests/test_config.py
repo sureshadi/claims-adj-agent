@@ -1,4 +1,4 @@
-"""Settings read from SQLite/.env: defaults, overrides and clear errors for bad values."""
+"""Settings read from .env: defaults, overrides and clear errors for bad values."""
 
 import os
 import subprocess
