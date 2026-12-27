@@ -12,8 +12,8 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-ENV_FILE = HERE / ".env"
+PROJECT_DIR = Path(__file__).resolve().parent.parent  # the project root, which holds .env, data/ and claims.db
+ENV_FILE = PROJECT_DIR / ".env"
 
 DEFAULTS = {
     "OPENAI_MODELS": "gpt-6.2-sol,gpt-6.2-astra",  # lower cost first; astra is the strongest
@@ -22,7 +22,7 @@ DEFAULTS = {
     "SQL_MAX_ROWS": "200",      # rows returned to the app
     "SQL_SUMMARY_ROWS": "50",   # rows sent to the model for the written answer
     "SQL_TIMEOUT_S": "5",       # seconds before a query is stopped
-    "CLAIMS_DB": "claims.db",   # relative paths are relative to the SQLite folder
+    "CLAIMS_DB": "claims.db",   # relative paths are relative to the project root
 }
 
 
@@ -33,7 +33,7 @@ class ConfigError(ValueError):
 def load_env(path: Path = ENV_FILE) -> None:
     """Load .env into os.environ without overriding variables that are already set.
 
-    Uses python-dotenv when it is installed (the chatbot's venv). load_claims.py must also run
+    Uses python-dotenv when it is installed (the chatbot's venv). ingestion/load_claims.py must also run
     with plain python3, so without it a minimal KEY=VALUE reader is used instead.
     """
     try:
@@ -79,9 +79,9 @@ def _number(env, name: str, kind, minimum):
 
 
 def claims_db(env=None) -> Path:
-    """The database file (CLAIMS_DB). Used by both load_claims.py and the chatbot."""
+    """The database file (CLAIMS_DB). Used by both the loader and the chatbot; relative to the project root."""
     path = Path(_get(_env(env), "CLAIMS_DB")).expanduser()
-    return (path if path.is_absolute() else HERE / path).resolve()
+    return (path if path.is_absolute() else PROJECT_DIR / path).resolve()
 
 
 def read(env=None) -> dict:

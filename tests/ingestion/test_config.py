@@ -8,11 +8,11 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-import claims_sql
-import config
-from config import ConfigError
+from ingestion import config
+from ingestion.config import ConfigError
+from tools import claims_sql
 
-HERE = Path(__file__).resolve().parent.parent
+HERE = Path(__file__).resolve().parents[2]  # the project root
 
 
 class DefaultTests(unittest.TestCase):
@@ -105,12 +105,12 @@ class CommandLineTests(unittest.TestCase):
                               capture_output=True, text=True, timeout=60)
 
     def test_loader_default_db_comes_from_claims_db(self):
-        result = self.run_script(["load_claims.py", "--help"], CLAIMS_DB="/tmp/elsewhere.db")
+        result = self.run_script(["-m", "ingestion.load_claims", "--help"], CLAIMS_DB="/tmp/elsewhere.db")
         self.assertEqual(result.returncode, 0)
         self.assertIn("/tmp/elsewhere.db", " ".join(result.stdout.split()))
 
     def test_loader_runs_with_plain_python_without_dotenv(self):
-        code = "import sys; sys.modules['dotenv'] = None; import load_claims; print(load_claims.config.claims_db())"
+        code = "import sys; sys.modules['dotenv'] = None; from ingestion import load_claims; print(load_claims.config.claims_db())"
         result = self.run_script(["-c", code])
         self.assertEqual(result.returncode, 0, result.stderr)
 

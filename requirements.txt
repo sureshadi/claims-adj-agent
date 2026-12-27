@@ -1,4 +1,3 @@
-# Only the chatbot (claims_sql.py, chatbot/app.py) needs these; load_claims.py uses the standard library.
-streamlit>=1.68
-langchain-openai>=1.8
-python-dotenv>=1.0
+# Installs this app's code (ingestion, tools, app) in editable mode, with the dependencies listed in
+# pyproject.toml (streamlit, langchain-openai, python-dotenv). Code changes take effect without reinstalling.
+-e .

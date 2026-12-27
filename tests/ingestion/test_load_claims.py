@@ -1,4 +1,4 @@
-"""Tests for load_claims.py, using small made-up records (no real data)."""
+"""Tests for ingestion/load_claims.py, using small made-up records (no real data)."""
 
 import json
 import sqlite3
@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-import load_claims
+from ingestion import load_claims
 
 
 def sample_data():

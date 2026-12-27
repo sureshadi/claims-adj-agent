@@ -20,9 +20,7 @@ import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
-import config
-
-HERE = Path(__file__).resolve().parent
+from ingestion import config
 
 # Changeable in .env (see config.py).
 SETTINGS = config.read()
@@ -129,7 +127,7 @@ def schema_text(conn: sqlite3.Connection) -> str:
         "SELECT name, sql FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY rowid"
     ).fetchall()
     if not rows:
-        raise RuntimeError("The database has no tables. Run: python3 load_claims.py")
+        raise RuntimeError("The database has no tables. Run: python3 -m ingestion.load_claims")
     parts = []
     for table, sql in rows:
         hidden = sorted(column for t, column in PERSONAL_COLUMNS if t == table)
@@ -143,7 +141,7 @@ def open_readonly(db_path: Path | None = None) -> tuple[sqlite3.Connection, str]
     """Open the database (default DB_PATH) read-only and return (connection, schema text)."""
     db_path = Path(db_path or DB_PATH)
     if not db_path.is_file():
-        raise FileNotFoundError(f"{db_path.name} not found. Build it first: python3 load_claims.py")
+        raise FileNotFoundError(f"{db_path.name} not found. Build it first: python3 -m ingestion.load_claims")
     conn = sqlite3.connect(f"{db_path.resolve().as_uri()}?mode=ro", uri=True)
     schema = schema_text(conn)  # read before the authorizer, which hides sqlite_master details
     conn.set_authorizer(authorizer)

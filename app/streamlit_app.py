@@ -1,6 +1,6 @@
 """Ask the claims database questions in plain English.
 
-Run from the SQLite folder:  python -m streamlit run chatbot/app.py
+Run from the project root:  python -m streamlit run app/streamlit_app.py
 """
 
 import streamlit as st
@@ -16,7 +16,7 @@ SAMPLE_QUESTIONS = (
 st.set_page_config(page_title="Claims database chat", layout="wide")
 
 try:
-    import claims_sql
+    from tools import claims_sql
 except ValueError as error:  # config.ConfigError: a setting in .env has a bad value
     st.error(f"Bad setting in .env: {error}")
     st.stop()
@@ -27,7 +27,7 @@ st.caption(
 )
 
 if claims_sql.missing_key():
-    st.error("OPENAI_API_KEY is not set. Copy .env.example to .env in the SQLite folder and add your key.")
+    st.error("OPENAI_API_KEY is not set. Copy .env.example to .env in the project folder and add your key.")
     st.stop()
 
 try:

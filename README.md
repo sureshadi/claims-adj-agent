@@ -6,6 +6,22 @@ This project turns travel-insurance claims data from JSON files into a local SQL
 
 **The data is never committed.** The JSON files in `data/` and the database contain personal information. [.gitignore](.gitignore) keeps `data/`, `*.db`, `*.csv`, `*.xlsx` and similar files out of git.
 
+## Project layout
+
+```
+ingestion/          JSON files -> claims.db
+├── config.py       Settings read from .env (shared by the loader and the chatbot)
+├── load_claims.py  Builds claims.db from data/*.json
+└── schema.sql      The seven tables
+tools/              What the agent calls
+└── claims_sql.py   Plain-English questions -> read-only SQL (text-to-SQL)
+app/
+└── streamlit_app.py  The chatbot
+tests/              ingestion/, tools/ and app/, mirroring the code folders
+data/               The claims JSON files (local only, never committed)
+claims.db           The database the loader builds (local only, never committed)
+```
+
 ## Build the database
 
 Clone the repository, put the five JSON files in `data/`, then:
@@ -13,13 +29,13 @@ Clone the repository, put the five JSON files in `data/`, then:
 ```bash
 git clone https://github.com/sureshadi/claims-adj-agent.git
 cd claims-adj-agent
-python3 load_claims.py                        # build or rebuild claims.db from data/*.json
-python3 load_claims.py --data other/ --db other.db   # other folder or output file
+python3 -m ingestion.load_claims                        # build or rebuild claims.db from data/*.json
+python3 -m ingestion.load_claims --data other/ --db other.db   # other folder or output file
 ```
 
 Each run rebuilds the database from scratch in a temporary file, so a failed run leaves the previous `claims.db` unchanged. A record that is missing a field, or that points to a missing customer or policy, stops the load with an error.
 
-[schema.sql](schema.sql) defines seven tables. Lists inside a record, such as a policy's exclusions or a claim's documents, become rows in their own table:
+[schema.sql](ingestion/schema.sql) defines seven tables. Lists inside a record, such as a policy's exclusions or a claim's documents, become rows in their own table:
 
 | Table | Key | Links to | From |
 |---|---|---|---|
@@ -265,9 +281,9 @@ A Streamlit chatbot turns a question such as "Which test claims are over $1,000?
 cd claims-adj-agent
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt     # streamlit, langchain-openai, python-dotenv
+pip install -r requirements.txt     # this project's code, plus streamlit, langchain-openai, python-dotenv
 cp .env.example .env                # then add your OPENAI_API_KEY
-python -m streamlit run chatbot/app.py
+python -m streamlit run app/streamlit_app.py
 ```
 
 Or, with [uv](https://docs.astral.sh/uv/), replace the `venv` and `pip` lines:
@@ -282,7 +298,7 @@ A uv environment has no `pip` of its own, so add packages with `uv pip install <
 
 It opens at http://localhost:8501 (set in `.streamlit/config.toml`, so it can run next to the [fin-leakage-agent](https://github.com/sureshadi/fin-leakage-agent) chatbot on 8502). The sidebar has the model (`gpt-6.2-sol` by default, or `gpt-6.2-astra`), a "Show SQL" toggle, sample questions to click and "Clear chat". Follow-ups work, because the last 3 questions and their SQL are sent along: "Now only the ones expected to be escalated" narrows the previous answer.
 
-**How it answers:** [claims_sql.py](claims_sql.py) sends the question, the table definitions and some notes (date format, `APPROVED` vs `APPROVE`, and so on) to the model, which replies with one SQL query. The app runs it, and a second call writes the answer from the rows. If the query fails, the error goes back to the model once so it can fix the query. Questions the data can't answer get a short explanation instead of a query.
+**How it answers:** [tools/claims_sql.py](tools/claims_sql.py) sends the question, the table definitions and some notes (date format, `APPROVED` vs `APPROVE`, and so on) to the model, which replies with one SQL query. The app runs it, and a second call writes the answer from the rows. If the query fails, the error goes back to the model once so it can fix the query. Questions the data can't answer get a short explanation instead of a query.
 
 **Safety:**
 - The database is opened **read-only**, and an SQLite **authorizer** refuses anything but reading, so `DELETE`, `UPDATE`, `DROP`, `ATTACH` or `PRAGMA` writes fail even if the model writes them.
@@ -307,7 +323,7 @@ It opens at http://localhost:8501 (set in `.streamlit/config.toml`, so it can ru
 
 ### Configuration
 
-Besides `OPENAI_API_KEY`, these settings can be changed in `.env` without touching the code. All are optional; `.env.example` lists them with their defaults, and [config.py](config.py) reads them.
+Besides `OPENAI_API_KEY`, these settings can be changed in `.env` without touching the code. All are optional; `.env.example` lists them with their defaults, and [ingestion/config.py](ingestion/config.py) reads them.
 
 | Setting | Default | What it does |
 |---|---|---|
@@ -317,11 +333,11 @@ Besides `OPENAI_API_KEY`, these settings can be changed in `.env` without touchi
 | `SQL_MAX_ROWS` | `200` | Most rows returned per answer |
 | `SQL_SUMMARY_ROWS` | `50` | Rows sent to the model for the written answer; at most `SQL_MAX_ROWS`. Fewer is cheaper and sends less data to OpenAI |
 | `SQL_TIMEOUT_S` | `5` | Seconds before a query is stopped |
-| `CLAIMS_DB` | `claims.db` | Database file the chatbot reads and `load_claims.py` writes (relative to this folder); `--db` still overrides it |
+| `CLAIMS_DB` | `claims.db` | Database file the chatbot reads and the loader writes (relative to the project root); `--db` still overrides it |
 
 - **Not settings, on purpose:** the hidden personal columns, the read-only rules, the prompts and the sample questions stay in the code, so loosening privacy or safety takes a reviewed code change.
 - **Shell variables win.** A variable already set in the shell overrides `.env`.
-- **Bad values stop the chatbot** with a plain message, such as `Bad setting in .env: SQL_MAX_ROWS must be a whole number, got 'lots'`. `load_claims.py` reads only `CLAIMS_DB`, so it still runs, and it still works with plain `python3` without the chatbot's packages.
+- **Bad values stop the chatbot** with a plain message, such as `Bad setting in .env: SQL_MAX_ROWS must be a whole number, got 'lots'`. The loader reads only `CLAIMS_DB`, so it still runs, and it still works with plain `python3` without the chatbot's packages.
 - **Restart the chatbot** after changing `.env`.
 - **The tests ignore `.env` settings.** They always use the defaults.
 
@@ -340,6 +356,7 @@ python3 -m unittest -v
 
 Run them with the `.venv` active, since the chatbot tests need its packages. The tests in `tests/` build databases from small made-up records and use a fake model, so they need neither the real data nor an API key:
 
-- `test_load_claims.py` covers the loader.
-- `test_config.py` covers the `.env` settings: defaults, overrides, bad values, and the loader running without python-dotenv.
-- `test_claims_sql.py` checks that writes, extra statements and `ATTACH` are refused, that personal columns stay hidden and never reach the model, the row cap, the time limit, the retry after a failed query, follow-ups, and the chatbot screens.
+- `tests/ingestion/test_load_claims.py` covers the loader.
+- `tests/ingestion/test_config.py` covers the `.env` settings: defaults, overrides, bad values, and the loader running without python-dotenv.
+- `tests/tools/test_claims_sql.py` checks that writes, extra statements and `ATTACH` are refused, that personal columns stay hidden and never reach the model, the row cap, the time limit, the retry after a failed query, and follow-ups.
+- `tests/app/test_streamlit_app.py` covers the chatbot screens.

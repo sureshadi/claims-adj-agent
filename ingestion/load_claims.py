@@ -1,6 +1,6 @@
 """Build claims.db from the JSON files in data/.
 
-Usage: python load_claims.py [--data DIR] [--db PATH]
+Usage: python3 -m ingestion.load_claims [--data DIR] [--db PATH]   (from the project root)
 
 Every run rebuilds the database from scratch. The load happens in a
 temporary file inside one transaction with foreign keys on; the old
@@ -13,10 +13,9 @@ import os
 import sqlite3
 from pathlib import Path
 
-import config
+from ingestion import config
 
-HERE = Path(__file__).resolve().parent
-SCHEMA = HERE / "schema.sql"
+SCHEMA = Path(__file__).resolve().parent / "schema.sql"
 
 # table name -> (json file, columns copied straight from each record)
 TABLES = {
@@ -99,8 +98,8 @@ def build(data_dir: Path, db_path: Path) -> dict[str, int]:
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--data", type=Path, default=HERE / "data")
+    parser = argparse.ArgumentParser(prog="python3 -m ingestion.load_claims", description=__doc__.splitlines()[0])
+    parser.add_argument("--data", type=Path, default=config.PROJECT_DIR / "data")
     parser.add_argument("--db", type=Path, default=config.claims_db(),
                         help="output file (default %(default)s, from CLAIMS_DB in .env)")
     args = parser.parse_args()

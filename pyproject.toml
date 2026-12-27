@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claims-adj-agent"
+version = "0.1.0"
+description = "claims-adj-agent: a local SQLite claims database and a read-only plain-English chatbot over it"
+readme = "README.md"
+requires-python = ">=3.10"
+# Only the chatbot (tools/claims_sql.py, app/streamlit_app.py) needs these;
+# ingestion/load_claims.py uses the standard library and runs with plain python3.
+dependencies = [
+    "streamlit>=1.68",
+    "langchain-openai>=1.8",
+    "python-dotenv>=1.0",
+]
+
+[tool.setuptools]
+# The app's code: three packages. tests/ and data/ are not installed.
+packages = ["ingestion", "tools", "app"]
+
+[tool.setuptools.package-data]
+ingestion = ["schema.sql"]
