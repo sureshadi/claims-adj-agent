@@ -13,8 +13,11 @@ ingestion/          JSON files -> claims.db
 ├── config.py       Settings read from .env (shared by the loader and the chatbot)
 ├── load_claims.py  Builds claims.db from data/*.json
 └── schema.sql      The seven tables
-tools/              What the agent calls
-└── claims_sql.py   Plain-English questions -> read-only SQL (text-to-SQL)
+tools/              What the agents call
+├── claims_sql.py   Plain-English questions -> read-only SQL (text-to-SQL)
+├── claims.py       Triage rules: coverage, dates, evidence, history, decide(), the decision format
+├── tools.py        The triage agent's eight tools
+└── tool_definitions.py  What the AI is shown for each tool (OpenAI function format)
 app/
 └── streamlit_app.py  The chatbot
 tests/              ingestion/, tools/ and app/, mirroring the code folders

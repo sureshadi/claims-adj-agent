@@ -8,12 +8,13 @@ version = "0.1.0"
 description = "claims-adj-agent: a local SQLite claims database and a read-only plain-English chatbot over it"
 readme = "README.md"
 requires-python = ">=3.10"
-# Only the chatbot (tools/claims_sql.py, app/streamlit_app.py) needs these;
+# Only the chatbot and the triage tools need these;
 # ingestion/load_claims.py uses the standard library and runs with plain python3.
 dependencies = [
     "streamlit>=1.68",
     "langchain-openai>=1.8",
     "python-dotenv>=1.0",
+    "pydantic>=2.0",  # the triage decision format (tools/claims.py); also installed by langchain
 ]
 
 [tool.setuptools]

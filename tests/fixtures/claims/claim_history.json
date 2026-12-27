@@ -1,0 +1,74 @@
+[
+  {
+    "history_id": "H-0001",
+    "customer_id": "CU-001",
+    "claim_type": "Medical emergency",
+    "transport_mode": "Cruise/Ferry",
+    "incident_date": "2025-08-19",
+    "amount_usd": 120,
+    "decision": "APPROVED"
+  },
+  {
+    "history_id": "H-0002",
+    "customer_id": "CU-002",
+    "claim_type": "Medical emergency",
+    "transport_mode": "Bus",
+    "incident_date": "2025-08-06",
+    "amount_usd": 900,
+    "decision": "APPROVED"
+  },
+  {
+    "history_id": "H-0003",
+    "customer_id": "CU-004",
+    "claim_type": "Lost or damaged baggage",
+    "transport_mode": "Bus",
+    "incident_date": "2024-06-07",
+    "amount_usd": 1300,
+    "decision": "DENIED"
+  },
+  {
+    "history_id": "H-0004",
+    "customer_id": "CU-005",
+    "claim_type": "Lost or damaged baggage",
+    "transport_mode": "Rail",
+    "incident_date": "2024-09-19",
+    "amount_usd": 250,
+    "decision": "DENIED"
+  },
+  {
+    "history_id": "H-0005",
+    "customer_id": "CU-007",
+    "claim_type": "Missed connection",
+    "transport_mode": "Cruise/Ferry",
+    "incident_date": "2024-08-23",
+    "amount_usd": 900,
+    "decision": "APPROVED"
+  },
+  {
+    "history_id": "H-0006",
+    "customer_id": "CU-008",
+    "claim_type": "Rental car damage",
+    "transport_mode": "Rental car",
+    "incident_date": "2026-09-05",
+    "amount_usd": 400,
+    "decision": "APPROVED"
+  },
+  {
+    "history_id": "H-0007",
+    "customer_id": "CU-008",
+    "claim_type": "Missed connection",
+    "transport_mode": "Rail",
+    "incident_date": "2026-05-18",
+    "amount_usd": 2200,
+    "decision": "APPROVED"
+  },
+  {
+    "history_id": "H-0008",
+    "customer_id": "CU-008",
+    "claim_type": "Rental car damage",
+    "transport_mode": "Rental car",
+    "incident_date": "2026-01-08",
+    "amount_usd": 650,
+    "decision": "APPROVED"
+  }
+]

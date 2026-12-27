@@ -2,7 +2,7 @@
 
 The agent decides each SafeJourney travel-insurance claim: APPROVE, DENY or ESCALATE to a human claims manager. Every decision gives a reason a manager can audit. The requirements are in [assignment_brief.pdf](assignment_brief.pdf).
 
-Status: design only. Nothing in this document is built yet.
+Status: Phase 1 (rules and tools) is built: `tools/claims.py`, `tools/tools.py` and `tools/tool_definitions.py`. The agent loop (Phase 2) is not built yet.
 
 ## 1. Goal
 
@@ -67,7 +67,7 @@ The brief requires six tools (★). Two more (+) keep date arithmetic and raw-fi
 | # | Tool | Input | Returns | Rule it supports |
 |---|---|---|---|---|
 | ★1 | `get_policy(policy_id)` | policy ID | start and end dates, purchase date, status, exclusions | DENY: policy not active |
-| ★2 | `get_claim_history(customer_id)` | customer ID | past claims; how many fall in the 12 months before 2026-10-15; possible duplicates (same type and incident date) | ESCALATE: 3+ claims. DENY: duplicate claim |
+| ★2 | `get_claim_history(customer_id)` | customer ID | past claims, and how many fall in the 12 months before 2026-10-15. Duplicates (same type, mode and incident date) need the claim type, so `decide()` and `record_decision` check them | ESCALATE: 3+ claims. DENY: duplicate claim |
 | ★3 | `check_coverage(claim_type, transport_mode)` | type and mode | covered or not, the limit, the required evidence | DENY: not covered. ESCALATE: over the limit |
 | ★4 | `check_evidence(claim_id, claim_type)` | claim and the AI's claim type | which required documents are present and which are missing | ESCALATE: evidence missing |
 | ★5 | `escalate_to_manager(claim_id, reason)` | claim and reason | the manager's APPROVE or DENY, and their note | Pauses and asks in the console; the answer is final |
@@ -131,11 +131,12 @@ Following the rules in order gives the answer key's result for all 11 claims:
 
 | Path | What it holds |
 |---|---|
-| `tools/triage_rules.py` | The coverage table, limits, required evidence, the "today" date and the rule names |
-| `tools/triage_tools.py` | The eight tools |
+| `tools/claims.py` | The coverage table, limits, required evidence, the "today" date, the rule names, `decide()`, the decision format and read-only data access |
+| `tools/tools.py` | The eight tools |
+| `tools/tool_definitions.py` | What the AI is shown for each tool (OpenAI function format) |
 | `agent/triage_agent.py` | The loop, the prompt and the escalation prompt |
 | `app/triage.py` | The run command: `python -m app.triage` writes `decisions.json` and `run_log.jsonl` |
-| `tests/tools/`, `tests/agent/` | Tests with a fake AI and a scripted manager; no API key or network needed |
+| `tests/tools/`, `tests/agent/` | Tests with a fake AI and a scripted manager; no API key or network needed. `tests/fixtures/claims/` holds the 11 test claims with placeholder customer details |
 
 ## 10. Phases
 

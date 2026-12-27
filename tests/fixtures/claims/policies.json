@@ -1,0 +1,189 @@
+[
+  {
+    "policy_id": "P-1001",
+    "customer_id": "CU-001",
+    "plan": "SafeJourney Multi-Modal",
+    "purchase_date": "2026-08-01",
+    "start_date": "2026-08-15",
+    "end_date": "2027-08-14",
+    "trip_cost_usd": 6000,
+    "status": "active",
+    "exclusions": [
+      "pre-existing medical conditions",
+      "intoxication",
+      "extreme sports",
+      "travel against a government advisory",
+      "duplicate claims"
+    ]
+  },
+  {
+    "policy_id": "P-1002",
+    "customer_id": "CU-002",
+    "plan": "SafeJourney Multi-Modal",
+    "purchase_date": "2026-08-01",
+    "start_date": "2026-08-15",
+    "end_date": "2027-08-14",
+    "trip_cost_usd": 800,
+    "status": "active",
+    "exclusions": [
+      "pre-existing medical conditions",
+      "intoxication",
+      "extreme sports",
+      "travel against a government advisory",
+      "duplicate claims"
+    ]
+  },
+  {
+    "policy_id": "P-1003",
+    "customer_id": "CU-003",
+    "plan": "SafeJourney Multi-Modal",
+    "purchase_date": "2026-08-25",
+    "start_date": "2026-09-01",
+    "end_date": "2027-08-31",
+    "trip_cost_usd": 800,
+    "status": "active",
+    "exclusions": [
+      "pre-existing medical conditions",
+      "intoxication",
+      "extreme sports",
+      "travel against a government advisory",
+      "duplicate claims"
+    ]
+  },
+  {
+    "policy_id": "P-1004",
+    "customer_id": "CU-004",
+    "plan": "SafeJourney Multi-Modal",
+    "purchase_date": "2026-08-01",
+    "start_date": "2026-08-15",
+    "end_date": "2027-08-14",
+    "trip_cost_usd": 4000,
+    "status": "active",
+    "exclusions": [
+      "pre-existing medical conditions",
+      "intoxication",
+      "extreme sports",
+      "travel against a government advisory",
+      "duplicate claims"
+    ]
+  },
+  {
+    "policy_id": "P-1005",
+    "customer_id": "CU-005",
+    "plan": "SafeJourney Multi-Modal",
+    "purchase_date": "2026-08-01",
+    "start_date": "2026-08-15",
+    "end_date": "2027-08-14",
+    "trip_cost_usd": 6000,
+    "status": "active",
+    "exclusions": [
+      "pre-existing medical conditions",
+      "intoxication",
+      "extreme sports",
+      "travel against a government advisory",
+      "duplicate claims"
+    ]
+  },
+  {
+    "policy_id": "P-1006",
+    "customer_id": "CU-006",
+    "plan": "SafeJourney Multi-Modal",
+    "purchase_date": "2026-08-01",
+    "start_date": "2026-08-15",
+    "end_date": "2027-08-14",
+    "trip_cost_usd": 800,
+    "status": "active",
+    "exclusions": [
+      "pre-existing medical conditions",
+      "intoxication",
+      "extreme sports",
+      "travel against a government advisory",
+      "duplicate claims"
+    ]
+  },
+  {
+    "policy_id": "P-1007",
+    "customer_id": "CU-007",
+    "plan": "SafeJourney Multi-Modal",
+    "purchase_date": "2026-08-01",
+    "start_date": "2026-08-15",
+    "end_date": "2027-08-14",
+    "trip_cost_usd": 4000,
+    "status": "active",
+    "exclusions": [
+      "pre-existing medical conditions",
+      "intoxication",
+      "extreme sports",
+      "travel against a government advisory",
+      "duplicate claims"
+    ]
+  },
+  {
+    "policy_id": "P-1008",
+    "customer_id": "CU-008",
+    "plan": "SafeJourney Multi-Modal",
+    "purchase_date": "2026-08-01",
+    "start_date": "2026-08-15",
+    "end_date": "2027-08-14",
+    "trip_cost_usd": 800,
+    "status": "active",
+    "exclusions": [
+      "pre-existing medical conditions",
+      "intoxication",
+      "extreme sports",
+      "travel against a government advisory",
+      "duplicate claims"
+    ]
+  },
+  {
+    "policy_id": "P-1009",
+    "customer_id": "CU-009",
+    "plan": "SafeJourney Multi-Modal",
+    "purchase_date": "2025-12-10",
+    "start_date": "2026-01-01",
+    "end_date": "2026-12-31",
+    "trip_cost_usd": 6000,
+    "status": "active",
+    "exclusions": [
+      "pre-existing medical conditions",
+      "intoxication",
+      "extreme sports",
+      "travel against a government advisory",
+      "duplicate claims"
+    ]
+  },
+  {
+    "policy_id": "P-1010",
+    "customer_id": "CU-010",
+    "plan": "SafeJourney Multi-Modal",
+    "purchase_date": "2026-08-01",
+    "start_date": "2026-08-15",
+    "end_date": "2027-08-14",
+    "trip_cost_usd": 800,
+    "status": "active",
+    "exclusions": [
+      "pre-existing medical conditions",
+      "intoxication",
+      "extreme sports",
+      "travel against a government advisory",
+      "duplicate claims"
+    ]
+  },
+  {
+    "policy_id": "P-1011",
+    "customer_id": "CU-011",
+    "plan": "SafeJourney Multi-Modal",
+    "purchase_date": "2026-08-01",
+    "start_date": "2026-08-15",
+    "end_date": "2027-08-14",
+    "trip_cost_usd": 1500,
+    "status": "active",
+    "exclusions": [
+      "pre-existing medical conditions",
+      "intoxication",
+      "extreme sports",
+      "travel against a government advisory",
+      "duplicate claims"
+    ]
+  }
+]
