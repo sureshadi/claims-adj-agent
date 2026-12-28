@@ -290,15 +290,17 @@ cp .env.example .env                # then add your OPENAI_API_KEY
 python -m streamlit run app/streamlit_app.py
 ```
 
-Or, with [uv](https://docs.astral.sh/uv/), replace the `venv` and `pip` lines:
+Or, with [uv](https://docs.astral.sh/uv/), instead of the `venv`, `activate` and `pip` lines:
 
 ```bash
-uv venv --python 3.15
-source .venv/bin/activate
-uv pip install -r requirements.txt
+uv sync                              # builds .venv with the exact versions in uv.lock
+cp .env.example .env                 # then add your OPENAI_API_KEY
+uv run python -m streamlit run app/streamlit_app.py
 ```
 
-The project is developed and tested on Python 3.15; `.python-version` asks uv for it. A uv environment has no `pip` of its own, so add packages with `uv pip install <package>`. The first start can be slower than later ones.
+`uv run` runs a command in `.venv`, first syncing it to `uv.lock`, so there is no `activate` step. Put `uv run` in front of any command in this README, for example `uv run python -m ingestion.load_claims` or `uv run python -m unittest`. After changing the dependencies in `pyproject.toml`, run `uv lock` and commit the new `uv.lock`.
+
+The project is developed and tested on Python 3.15; `.python-version` asks uv for it. The first start can be slower than later ones.
 
 It opens at http://localhost:8501 (set in `.streamlit/config.toml`, so it can run next to the [fin-leakage-agent](https://github.com/sureshadi/fin-leakage-agent) chatbot on 8502). The sidebar has the model (`gpt-6.2-sol` by default, or `gpt-6.2-astra`), a "Show SQL" toggle, sample questions to click and "Clear chat". Follow-ups work, because the last 3 questions and their SQL are sent along: "Now only the ones expected to be escalated" narrows the previous answer.
 
