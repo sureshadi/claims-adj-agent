@@ -7,7 +7,7 @@ name = "claims-adj-agent"
 version = "0.1.0"
 description = "claims-adj-agent: a local SQLite claims database and a read-only plain-English chatbot over it"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 # Only the chatbot and the triage tools need these;
 # ingestion/load_claims.py uses the standard library and runs with plain python3.
 dependencies = [
